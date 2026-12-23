@@ -1,0 +1,57 @@
+/* Fond et police de toute l'application */
+.root {
+    -fx-background-color: #FFF8F0;
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 14px;
+}
+
+/* Tous les boutons (dont ceux du catalogue d'Ousmane) */
+.button {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E0A96D;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-text-fill: #5A3A1A;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+.button:hover {
+    -fx-background-color: #FFE8CC;
+}
+
+/* Le ticket */
+.liste-ticket {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E0A96D;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+}
+
+.label-total {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2E7D32;
+}
+
+/* Boutons du ticket */
+.bouton-supprimer {
+    -fx-background-color: #E53935;
+    -fx-border-color: transparent;
+    -fx-text-fill: white;
+}
+.bouton-supprimer:hover { -fx-background-color: #C62828; }
+
+.bouton-encaisser {
+    -fx-background-color: #2E7D32;
+    -fx-border-color: transparent;
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+}
+.bouton-encaisser:hover { -fx-background-color: #1B5E20; }
+
+.bouton-historique {
+    -fx-background-color: #37474F;
+    -fx-border-color: transparent;
+    -fx-text-fill: white;
+}
+.bouton-historique:hover { -fx-background-color: #263238; }

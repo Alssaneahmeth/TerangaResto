@@ -10,8 +10,13 @@ public class Main {
         @Override
         public void start(Stage stage) {
             FenetrePrincipale racine = new FenetrePrincipale(new GestionRestaurant());
+
+            // Amélioration de l'interface : scène + feuille de style
+            Scene scene = new Scene(racine, 1000, 650);
+            scene.getStylesheets().add(Main.class.getResource("/style.css").toExternalForm());
+
             stage.setTitle("Gestion des Commandes d'un Restaurant");
-            stage.setScene(new Scene(racine, 900, 600));
+            stage.setScene(scene);
             stage.show();
         }
     }

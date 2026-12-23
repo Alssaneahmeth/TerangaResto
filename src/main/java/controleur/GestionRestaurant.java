@@ -3,10 +3,12 @@ package controleur;
 import modele.*;
 import java.util.ArrayList;
 import java.util.List;
+import persistance.SauvegardeFichier; 
 
 public class GestionRestaurant {
     private List<Article> carteMenu;
     private Commande commandeActuelle;
+    private final SauvegardeFichier sauvegarde = new SauvegardeFichier();
 
     public GestionRestaurant() {
         this.carteMenu = new ArrayList<>();
@@ -38,6 +40,7 @@ public class GestionRestaurant {
         }
         commandeActuelle.validerPaiement();
         Commande commandePayee = this.commandeActuelle;
+        sauvegarde.enregistrerCommande(commandePayee);   // <-- LA LIGNE AJOUTÉE
         this.commandeActuelle = null; // Remet à zéro pour le client suivant
         return commandePayee;
     }
@@ -48,5 +51,9 @@ public class GestionRestaurant {
 
     public Commande getCommandeActuelle() {
         return commandeActuelle;
+    }
+    // nouvelle méthode :
+     public List<String> getHistorique() {
+        return sauvegarde.lireHistorique();
     }
 }
