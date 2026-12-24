@@ -24,18 +24,25 @@ public class SauvegardeFichier {
     private static final DateTimeFormatter FORMAT_DATE =
             DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
 
-    public void enregistrerCommande(Commande c) {
-        String ligne = LocalDateTime.now().format(FORMAT_DATE)
-                + " | Table " + c.getNumeroTable()
-                + " | " + c.getArticles().size() + " articles"
-                + " | Total : " + String.format(Locale.US, "%.2f", c.calculerPrix()) + " FCFA";
-
-        try (PrintWriter pw = new PrintWriter(new FileWriter(FICHIER, true))) {
-            pw.println(ligne);
-        } catch (IOException e) {
-            System.err.println("Erreur d'écriture dans " + FICHIER + " : " + e.getMessage());
-        }
+public void enregistrerCommande(Commande c) {
+    StringBuilder detail = new StringBuilder();
+    for (Article a : c.getArticles()) {
+        if (detail.length() > 0) detail.append(", ");
+        detail.append(a.getNom());
     }
+
+    String ligne = LocalDateTime.now().format(FORMAT_DATE)
+            + " | Table " + c.getNumeroTable()
+            + " | " + c.getArticles().size() + " articles"
+            + " | Total : " + String.format(Locale.US, "%.2f", c.calculerPrix()) + " FCFA"
+            + " | " + detail;
+
+    try (PrintWriter pw = new PrintWriter(new FileWriter(FICHIER, true))) {
+        pw.println(ligne);
+    } catch (IOException e) {
+        System.err.println("Erreur d'écriture dans " + FICHIER + " : " + e.getMessage());
+    }
+}
 
     public List<String> lireHistorique() {
         Path chemin = Paths.get(FICHIER);
