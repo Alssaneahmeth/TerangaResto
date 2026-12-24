@@ -1,3 +1,6 @@
 *.class
 target/
 *.db
+
+out/
+commandes.txt
