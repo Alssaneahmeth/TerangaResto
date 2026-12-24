@@ -11,7 +11,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 
-/** Fenêtre principale : catalogue à gauche, ticket à droite. */
+/** Fenêtre principale du serveur : catalogue à gauche, ticket à droite. */
 public class FenetrePrincipale extends HBox {
 
     private final GestionRestaurant controleur;
@@ -20,7 +20,7 @@ public class FenetrePrincipale extends HBox {
 
     public FenetrePrincipale(GestionRestaurant controleur) {
         this.controleur = controleur;
-        this.ticket = new PanneauTicket(controleur);
+        this.ticket = new PanneauTicket(controleur, false);
         setSpacing(10);
         setPadding(new Insets(10));
 
