@@ -11,7 +11,6 @@ Projet de L2 TDSI, UCAD.
 
 ## Technologies
 - Java 17, Maven
-- SQLite (fichier `restaurant.db`, créé automatiquement)
 - JavaFX (interface graphique)
 
 ## Architecture
