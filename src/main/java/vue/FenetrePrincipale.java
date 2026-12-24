@@ -11,7 +11,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 
-/** Fenêtre principale : catalogue à gauche, ticket à droite. */
+/** Fenêtre principale du serveur : catalogue à gauche, ticket à droite. */
 public class FenetrePrincipale extends HBox {
 
     private final GestionRestaurant controleur;
@@ -43,15 +43,7 @@ public class FenetrePrincipale extends HBox {
             i++;
         }
 
-        // Envoi de la commande en cuisine (BF4)
-        Button envoyer = new Button("Envoyer en cuisine");
-        envoyer.setPrefWidth(220);
-        envoyer.setOnAction(e -> {
-            controleur.envoyerEnCuisine();
-            ticket.rafraichir();
-        });
-
-        VBox catalogue = new VBox(10, new HBox(8, new Label("Table :"), choixTable), boutons, envoyer);
+        VBox catalogue = new VBox(10, new HBox(8, new Label("Table :"), choixTable), boutons);
         HBox.setHgrow(ticket, Priority.ALWAYS);
         getChildren().addAll(catalogue, ticket);
 
