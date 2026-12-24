@@ -1,0 +1,7 @@
+23/12/2026 15:36:40 | Table 3 | 2 articles | Total : 3000.00 FCFA
+23/12/2026 15:37:03 | Table 1 | 4 articles | Total : 6500.00 FCFA
+23/12/2026 15:37:32 | Table 1 | 3 articles | Total : 2300.00 FCFA
+23/12/2026 17:46:00 | Table 1 | 2 articles | Total : 3500.00 FCFA
+23/12/2026 18:38:37 | Table 3 | 4 articles | Total : 4300.00 FCFA
+23/12/2026 19:49:09 | Table 1 | 3 articles | Total : 1300.00 FCFA | Jus de Bissap, Café Touba, Eau Minérale
+23/12/2026 21:32:51 | Table 1 | 3 articles | Total : 3300.00 FCFA | Thiéboudienne, Jus de Bissap, Café Touba
