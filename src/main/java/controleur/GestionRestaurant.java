@@ -9,6 +9,9 @@ public class GestionRestaurant {
     private List<Article> carteMenu;
     private Commande commandeActuelle;
     private final SauvegardeFichier sauvegarde = new SauvegardeFichier();
+//Pour separer les tache 
+    private final List<Commande> commandesEnCuisine = new ArrayList<>();
+    
 
     public GestionRestaurant() {
         this.carteMenu = new ArrayList<>();
@@ -41,6 +44,7 @@ public class GestionRestaurant {
         commandeActuelle.validerPaiement();
         Commande commandePayee = this.commandeActuelle;
         sauvegarde.enregistrerCommande(commandePayee);   // <-- LA LIGNE AJOUTÉE
+        commandesEnCuisine.remove(commandePayee); //pour retirer la commande payée de la liste,
         this.commandeActuelle = null; // Remet à zéro pour le client suivant
         return commandePayee;
     }
@@ -56,4 +60,27 @@ public class GestionRestaurant {
      public List<String> getHistorique() {
         return sauvegarde.lireHistorique();
     }
+
+    public void envoyerEnCuisine() {
+       if (commandeActuelle != null
+            && !commandeActuelle.getArticles().isEmpty()
+            && !commandesEnCuisine.contains(commandeActuelle)) {
+        commandesEnCuisine.add(commandeActuelle);
+        // Une nouvelle commande vide pour la table : le ticket se vide
+        commandeActuelle = new Commande(commandeActuelle.getNumeroTable());
+       }
+    }
+    public Commande encaisserCommande(Commande c) {
+    if (c == null || !commandesEnCuisine.contains(c)) {
+        return null;
+    }
+    c.validerPaiement();
+    sauvegarde.enregistrerCommande(c);
+    commandesEnCuisine.remove(c);
+    return c;
+   }
+
+public List<Commande> getCommandesEnCuisine() {
+    return commandesEnCuisine;
+   }
 }
