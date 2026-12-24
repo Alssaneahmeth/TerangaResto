@@ -6,3 +6,6 @@
 23/12/2026 19:49:09 | Table 1 | 3 articles | Total : 1300.00 FCFA | Jus de Bissap, Café Touba, Eau Minérale
 23/12/2026 21:32:51 | Table 1 | 3 articles | Total : 3300.00 FCFA | Thiéboudienne, Jus de Bissap, Café Touba
 24/12/2026 19:33:58 | Table 1 | 3 articles | Total : 2800.00 FCFA | Yassa Poulet, Jus de Bissap, Café Touba
+24/12/2026 20:42:36 | Table 1 | 2 articles | Total : 2500.00 FCFA | Yassa Poulet, Jus de Bissap
+24/12/2026 21:49:07 | Table 1 | 2 articles | Total : 2500.00 FCFA | Yassa Poulet, Jus de Bissap
+24/12/2026 23:32:16 | Table 1 | 4 articles | Total : 4800.00 FCFA | Jus de Bissap, Café Touba, Salade Composée, Thiéboudienne

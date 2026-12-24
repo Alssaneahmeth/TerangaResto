@@ -7,6 +7,7 @@ public class Commande implements Facturable {
     private int numeroTable;
     private String statut; // "EN_COURS" ou "PAYEE"
     private List<Article> articles;
+    private String etatCuisine = "EN_ATTENTE"; // EN_ATTENTE, EN_PREPARATION, PRETE
 
     public Commande(int numeroTable) {
         this.numeroTable = numeroTable;
@@ -55,4 +56,7 @@ public class Commande implements Facturable {
     public int getNumeroTable() { return numeroTable; }
     public String getStatut() { return statut; }
     public List<Article> getArticles() { return articles; }
+    //Methodes pour mettre les commandes en attente 
+    public String getEtatCuisine() { return etatCuisine; }
+    public void setEtatCuisine(String etat) { this.etatCuisine = etat; }
 }

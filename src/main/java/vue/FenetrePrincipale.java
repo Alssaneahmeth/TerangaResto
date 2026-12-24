@@ -20,7 +20,7 @@ public class FenetrePrincipale extends HBox {
 
     public FenetrePrincipale(GestionRestaurant controleur) {
         this.controleur = controleur;
-        this.ticket = new PanneauTicket(controleur);
+        this.ticket = new PanneauTicket(controleur, false);
         setSpacing(10);
         setPadding(new Insets(10));
 
@@ -43,7 +43,15 @@ public class FenetrePrincipale extends HBox {
             i++;
         }
 
-        VBox catalogue = new VBox(10, new HBox(8, new Label("Table :"), choixTable), boutons);
+        // Envoi de la commande en cuisine (BF4)
+        Button envoyer = new Button("Envoyer en cuisine");
+        envoyer.setPrefWidth(220);
+        envoyer.setOnAction(e -> {
+            controleur.envoyerEnCuisine();
+            ticket.rafraichir();
+        });
+
+        VBox catalogue = new VBox(10, new HBox(8, new Label("Table :"), choixTable), boutons, envoyer);
         HBox.setHgrow(ticket, Priority.ALWAYS);
         getChildren().addAll(catalogue, ticket);
 
